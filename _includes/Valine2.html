@@ -1,4 +1,27 @@
 <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
+
+<script>
+let v_pl_a=["a"];
+let v_pl_b={
+    "3.16":["mqsr"],
+    "10.31":["wsj"],
+    "11.1":["wsj"],
+
+    "2027.2.20":["tym","tye"],//元宵节
+    "2026.12.15":["tym","tye"],//元宵节
+};
+let v_pl_c=new Date().getMonth()+1+"."+new Date().getDate();
+if(v_pl_b[v_pl_c]){v_pl_a=v_pl_b[v_pl_c];}
+v_pl_c=new Date().getFullYear()+"."+v_pl_c;
+if(v_pl_b[v_pl_c]){v_pl_a=v_pl_b[v_pl_c];}
+v_pl_b=new Date().getTime();
+v_pl_b=Math.floor(v_pl_b/1000/60/60);
+v_pl_b=v_pl_b%v_pl_a.length;
+v_pl_b=v_pl_a[v_pl_b];
+v_pl_b="/img/background/pinglun/"+v_pl_b;
+document.getElementById("v_pl_s").innerHTML = "<style>textarea#wl-edit{background-image: url('"+v_pl_b+"1.png'),url('"+v_pl_b+"2.png');}</style>";
+</script>
+
 <script type="module">
     import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
 
